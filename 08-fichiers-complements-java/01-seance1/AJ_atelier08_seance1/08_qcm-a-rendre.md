@@ -67,7 +67,7 @@ Badge b3 = new Badge();
 System.out.println(b1.getNumero() + " " + b3.getNumero());
 ```
 
-- [ ] A) `1 3`
+- [X] A) `1 3`
 - [ ] B) `1 1`
 - [ ] C) `1 2`
 - [ ] D) `3 3`
@@ -80,7 +80,7 @@ Vous redéfinissez `equals` dans une classe `Etudiant`. Que faut-il faire de plu
 
 - [ ] A) Redéfinir aussi `toString`
 - [ ] B) Rien, `equals` suffit
-- [ ] C) Redéfinir aussi `hashCode`, sinon l'objet se comportera mal dans certaines collections
+- [X] C) Redéfinir aussi `hashCode`, sinon l'objet se comportera mal dans certaines collections
 - [ ] D) Déclarer la classe `final`
 
 ---
@@ -96,7 +96,7 @@ int total = valeur + 1;
 
 - [ ] A) Une erreur de compilation
 - [ ] B) `total` vaut 0
-- [ ] C) Une `NullPointerException`
+- [X] C) Une `NullPointerException`
 - [ ] D) `total` vaut 1
 
 ---
@@ -106,7 +106,7 @@ int total = valeur + 1;
 Comment vérifie-t-on qu'un constructeur lance bien une `IllegalArgumentException` ?
 
 - [ ] A) Avec `assertEquals(IllegalArgumentException.class, new Prix(null, 15))`
-- [ ] B) Avec `assertThrows(IllegalArgumentException.class, () -> new Prix(null, 15))`
+- [X] B) Avec `assertThrows(IllegalArgumentException.class, () -> new Prix(null, 15))`
 - [ ] C) En entourant l'appel d'un `try` / `catch` et en appelant `fail()` dans le `try`
 - [ ] D) Avec `assertNotNull(new Prix(null, 15))`
 
@@ -117,7 +117,7 @@ Comment vérifie-t-on qu'un constructeur lance bien une `IllegalArgumentExceptio
 Pourquoi une classe interne annotée `@Nested` doit-elle être **non statique** ?
 
 - [ ] A) Pour que ses tests s'exécutent en parallèle
-- [ ] B) Parce que c'est ce qui lui donne accès à la fixture construite dans le `@BeforeEach` de la classe externe
+- [X] B) Parce que c'est ce qui lui donne accès à la fixture construite dans le `@BeforeEach` de la classe externe
 - [ ] C) Parce qu'une classe statique ne peut pas contenir de méthodes `@Test`
 - [ ] D) Parce que JUnit refuse d'instancier une classe statique
 
@@ -128,7 +128,7 @@ Pourquoi une classe interne annotée `@Nested` doit-elle être **non statique** 
 Dans quel ordre s'enchaînent les trois étapes du TDD ?
 
 - [ ] A) Refactorer, écrire le test, écrire le code
-- [ ] B) Écrire un test qui échoue, écrire le code pour le faire passer, refactorer
+- [X] B) Écrire un test qui échoue, écrire le code pour le faire passer, refactorer
 - [ ] C) Écrire le code, écrire le test, refactorer
 - [ ] D) Écrire le test et le code ensemble, puis refactorer
 
@@ -140,7 +140,7 @@ Que dit la règle de trois appliquée au refactoring ?
 
 - [ ] A) Trois personnes doivent relire chaque refactoring
 - [ ] B) Chaque méthode doit tenir en trois lignes
-- [ ] C) On attend en moyenne trois duplications avant de factoriser le code
+- [X] C) On attend en moyenne trois duplications avant de factoriser le code
 - [ ] D) Un refactoring doit se faire en trois étapes
 
 ---
@@ -149,7 +149,7 @@ Que dit la règle de trois appliquée au refactoring ?
 
 Que vérifie-t-on principalement avec un mock ?
 
-- [ ] A) Le comportement : que les bonnes méthodes ont été appelées, avec les bonnes données, dans le bon ordre
+- [X] A) Le comportement : que les bonnes méthodes ont été appelées, avec les bonnes données, dans le bon ordre
 - [ ] B) L'état final de l'objet sous test
 - [ ] C) Le temps d'exécution
 - [ ] D) La couverture de code
@@ -160,7 +160,7 @@ Que vérifie-t-on principalement avec un mock ?
 
 Que produit `menu.stream().collect(Collectors.groupingBy(Dish::getType))` ?
 
-- [ ] A) Une `Map<Type, List<Dish>>`
+- [X] A) Une `Map<Type, List<Dish>>`
 - [ ] B) Une `Map<Dish, Type>`
 - [ ] C) Une `List<Type>`
 - [ ] D) Un `Set<Type>`
@@ -172,7 +172,7 @@ Que produit `menu.stream().collect(Collectors.groupingBy(Dish::getType))` ?
 Que fait `flatMap` ?
 
 - [ ] A) Il trie le stream avant de le transformer
-- [ ] B) Il transforme chaque élément en un stream, puis concatène ces mini-streams en un seul stream aplati
+- [X] B) Il transforme chaque élément en un stream, puis concatène ces mini-streams en un seul stream aplati
 - [ ] C) Il supprime les doublons
 - [ ] D) Il transforme un stream en `Map`
 
