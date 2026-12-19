@@ -22,6 +22,13 @@ public class Main {
         System.out.println();
         System.out.println("Étudiant fautif :");
         System.out.println(validateur.valider(fautif));
+
+        // Question 6 : décommentez ces lignes une fois appliquerValeursParDefaut complétée
+        // Etudiant sansSection = new Etudiant("Bob", "20240002", 30,
+        //         new Adresse("rue Neuve", 5));
+        // validateur.appliquerValeursParDefaut(sansSection);
+        // System.out.println();
+        // System.out.println("Section par défaut : " + sansSection.getSection());
     }
 
 }

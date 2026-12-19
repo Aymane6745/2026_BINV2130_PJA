@@ -28,7 +28,7 @@ La plateforme s'est agrandie : le trafic passe désormais par plusieurs **routeu
 
 La bonne nouvelle (voir [`10B_1_theorie.md`](10B_1_theorie.md)) : deux HyperLogLog se **fusionnent** en prenant le maximum registre par registre, et le résultat est identique à celui d'un estimateur unique qui aurait tout vu. Chaque routeur peut donc être traité dans son propre `CompletableFuture`, les estimateurs locaux étant fusionnés au fur et à mesure.
 
-Les classes de la séance 1 vous sont fournies (elles reprennent celles de l'atelier 8), plus deux petites méthodes ajoutées à [`AnalyseLogs`](src/main/java/main/AnalyseLogs.java) (`listerFichiers`, `chargerAcces`) et un [`GenerateurLogs`](src/main/java/main/GenerateurLogs.java) adapté qui produit un fichier par routeur. Votre travail porte sur `HyperLogLog.fusionner` et la nouvelle classe [`AnalyseRouteurs`](src/main/java/main/AnalyseRouteurs.java) (package `main`).
+Les classes de la séance 1 vous sont fournies, plus deux petites méthodes ajoutées à [`AnalyseLogs`](src/main/java/main/AnalyseLogs.java) (`listerFichiers`, `chargerAcces`) et un [`GenerateurLogs`](src/main/java/main/GenerateurLogs.java) adapté qui produit un fichier par routeur. Votre travail porte sur `HyperLogLog.fusionner` et la nouvelle classe [`AnalyseRouteurs`](src/main/java/main/AnalyseRouteurs.java) (package `main`).
 
 ### Consignes
 
@@ -72,10 +72,14 @@ En quoi cette situation diffère-t-elle de la race condition de l'atelier 9 ?
 
 ### Passage à l'échelle
 
-Exécutez `MainGrandeEchelleRouteurs` (fourni) : au premier lancement, il génère 20 fichiers routeurs de 50 000 accès dans `logs-routeurs/`, puis compare la fusion séquentielle (Question 3) et la fusion asynchrone (Question 5) — mêmes estimations, temps affichés.
+Exécutez `MainGrandeEchelleRouteurs` (fourni) : au premier lancement, il génère 20 fichiers routeurs de 50 000 accès dans `logs-routeurs/`, puis compare la fusion séquentielle (Question 3) et la fusion asynchrone (Question 5) — mêmes estimations, temps affichés. La comparaison est faite deux fois : d'abord avec une lecture normale sur le disque, puis avec une attente de 100 ms à chaque lecture de fichier (classe `LecteurLogsLent` du programme, qui simule un disque lent ou un serveur distant).
 
 **Question 8** :
-Comparez les deux estimations et les deux temps affichés. Pourquoi les estimations sont-elles identiques, et pourquoi la version asynchrone est-elle nettement plus rapide alors que le travail total effectué est exactement le même ?
+Comparez les estimations et les temps affichés.
+
+1. Pourquoi les estimations sont-elles toutes identiques ?
+2. **Comparaison 1**, lecture normale : de combien la version asynchrone est-elle plus rapide (si elle l'est) ? Relancez le programme deux ou trois fois. Pourquoi ne va-t-elle pas 20 fois plus vite, alors qu'il y a 20 routeurs ?
+3. **Comparaison 2**, 100 ms d'attente par fichier : comment le temps de chacune des deux versions évolue-t-il par rapport à la comparaison 1 ? Pourquoi l'attente pèse-t-elle bien moins sur la version asynchrone ?
 
 ## Parties optionnelles
 
